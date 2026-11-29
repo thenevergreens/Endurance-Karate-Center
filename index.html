@@ -105,6 +105,14 @@ header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
 .person:first-child .avatar{background:var(--red)}
 .person b{font:700 22px "Barlow Condensed",sans-serif;display:block}
 .person span{color:var(--muted);font-size:15px}
+.people:has(.bio){max-width:720px}
+.bio{text-align:left;padding:28px}
+.bio .avatar{margin:0 0 12px}
+.bio p{margin:14px 0 0;line-height:1.6}
+.bio .lineage{border-left:3px solid var(--red);padding-left:14px}
+.specs{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.specs small{width:100%;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.specs i{font-style:normal;font-size:14px;font-weight:600;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 
 /* trial */
 .trial{background:var(--red);color:#fff;text-align:center}
@@ -232,7 +240,14 @@ footer .soc{display:flex;gap:20px}
     <div class="wrap">
       <h2>Your instructor</h2>
       <div class="people">
-        <div class="person"><div class="avatar">CS</div><b>Master Chris Smith</b><span>Founder &amp; head instructor</span></div>
+        <div class="person bio">
+          <div class="avatar">CS</div>
+          <b>Master Christopher Smith</b>
+          <span>Founder &amp; Master Instructor &middot; 4th Dan, WTSDA</span>
+          <p>Master Smith earned his black belt more than 30 years ago and competed at the highest level of the art, placing at multiple World Championships across multiple decades. He also earned numerous back-to-back grand champion titles at the Southeast Regional Championships.</p>
+          <p class="lineage">Having retired from competition, Master Smith now devotes himself to instruction and to passing the art of Tang Soo Do on to the next generation, building confident, disciplined and respectful young martial artists.</p>
+          <div class="specs"><small>Specialties</small><i>Situational awareness</i><i>Gun &amp; knife defense</i><i>Close-quarters combat</i><i>Teaching children</i></div>
+        </div>
       </div>
     </div>
   </section>
