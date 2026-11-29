@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endurance Karate Center</title>
+<meta name="description" content="Traditional Tang Soo Do for kids, teens and adults in Mobile, Alabama. WTSDA-affiliated school. Little Dragons, youth and adult karate, and cardio kickboxing. Try a class.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, disciplined, family-friendly — a neighborhood dojang
+   IDEA: the school's own flag and patch — red over navy, like the um-yang in the logo
+   PICTURE: the tree-of-life logo large on a red/navy split field
+   COLOUR and TYPE: brand red #bd1e2d, navy #2b3990, white; Barlow Condensed + Barlow
+   LAYOUT: full-width bands — hero, programs, schedule, about, instructors, visit, footer */
+:root{color-scheme:light dark;
+  --red:#bd1e2d;--navy:#2b3990;--deep:#1a2366;--gold:#be943e;
+  --bg:light-dark(#ffffff,#0e1230);--ink:light-dark(#141832,#eef0fa);
+  --soft:light-dark(#f3f4fa,#161b44);--line:light-dark(#dde0ee,#2a3170);--muted:light-dark(#4a5075,#b6bbdc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(34px,4.5vw,50px);font-weight:800}
+h3{font-size:26px;font-weight:700}
+p{margin:0 0 1em;max-width:65ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:6px;font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.02em;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{border-color:currentColor;color:inherit}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+.nav{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px "Barlow Condensed",sans-serif;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px}
+.links{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center}
+.links a{text-decoration:none;font-weight:600;font-size:16px;padding:8px 0}
+.links a:hover{color:#ffb3ba}
+.links .btn{min-height:40px;font-size:17px;padding:0 18px}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(172deg,var(--red) 0 54%,var(--navy) 54% 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.hero h1{font-size:clamp(46px,7vw,84px);font-weight:800;margin-bottom:.25em}
+.hero .lead{font-size:clamp(18px,2vw,22px);max-width:34ch;margin-bottom:1.4em}
+.hero .tag{font:700 20px "Barlow Condensed",sans-serif;opacity:.9;margin-bottom:10px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.red{background:#fff;color:var(--red)}
+.seal{position:relative;justify-self:center;width:min(100%,500px)}
+.seal::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%)}
+.seal img{position:relative;display:block;width:100%;height:auto;border-radius:50%;background:#fff;padding:3%;box-shadow:0 24px 60px rgba(0,0,30,.45),0 0 0 8px rgba(255,255,255,.18);animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.seal img{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-weight:600;font-size:16px}
+.facts span::before{content:"✓ ";color:#f0c96a}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.seal{width:min(86%,360px);order:-1}.hero{background:linear-gradient(180deg,var(--red) 0 40%,var(--navy) 40%)}}
+
+/* programs */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:28px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:26px;display:flex;flex-direction:column}
+.card .age{display:inline-block;align-self:flex-start;background:var(--navy);color:#fff;font:700 16px "Barlow Condensed",sans-serif;padding:3px 12px;border-radius:99px;margin-bottom:14px}
+.card.kb .age{background:var(--red)}
+.card ul{margin:0 0 1em;padding-left:1.1em;color:var(--muted)}
+.card .more{margin-top:auto;font-weight:600;color:var(--red);text-decoration:none}
+.card .more:hover{text-decoration:underline}
+
+/* schedule */
+.sched{background:var(--deep);color:#fff}
+.sched .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.days{display:inline-block;background:var(--red);font:800 22px "Barlow Condensed",sans-serif;padding:6px 16px;border-radius:6px;margin-bottom:18px}
+.slots{list-style:none;margin:0;padding:0}
+.slots li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18);align-items:baseline}
+.slots li:first-child{border-top:1px solid rgba(255,255,255,.18)}
+.slots time{font:800 clamp(24px,3vw,32px) "Barlow Condensed",sans-serif;white-space:nowrap;color:#ffb3ba}
+.slots b{font:700 24px "Barlow Condensed",sans-serif;display:block}
+.slots small{font-size:15px;opacity:.8}
+.sched p{opacity:.9}
+@media(max-width:760px){.sched .wrap{grid-template-columns:1fr}.slots li{grid-template-columns:1fr;gap:2px}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px)}
+.pillars{display:grid;gap:14px;align-content:start}
+.pillar{border-left:5px solid var(--red);padding:6px 0 6px 18px}
+.pillar:nth-child(2){border-color:var(--gold)}
+.pillar:nth-child(3){border-color:var(--navy)}
+.pillar b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.pillar span{color:var(--muted);font-size:16px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+
+/* instructors */
+.team{background:var(--soft)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:26px;max-width:360px}
+.person{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;text-align:center}
+.avatar{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font:800 28px "Barlow Condensed",sans-serif;color:#fff;background:var(--navy)}
+.person:first-child .avatar{background:var(--red)}
+.person b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.person span{color:var(--muted);font-size:15px}
+
+/* trial */
+.trial{background:var(--red);color:#fff;text-align:center}
+.trial h2{font-size:clamp(36px,5vw,56px)}
+.trial p{margin:0 auto 1.4em;font-size:19px}
+.trial .btn.red{background:#fff;color:var(--red)}
+.trial .cta{justify-content:center}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.info{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:26px}
+.info dt{font:700 15px Barlow,sans-serif;color:var(--muted);margin-top:14px}
+.info dt:first-child{margin-top:0}
+.info dd{margin:2px 0 0;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.info dd a{text-decoration:none;border-bottom:2px solid var(--red)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;min-height:28px}
+.faq details p{margin:10px 0 0;color:var(--muted)}
+
+footer{background:var(--deep);color:#d9dcf2;padding:34px max(5vw,18px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+footer a{text-decoration:none;font-weight:600;color:#fff}
+footer .soc{display:flex;gap:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><img src="emblem.png" alt="">Endurance Karate Center</a>
+    <div class="links">
+      <a href="#programs">Programs</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+      <a class="btn red" href="https://cp.mystudio.io/t/?=Endurance%2F6623%2F16090%2F%2F1691500184">Try a class</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="tag">Traditional Tang Soo Do · Mobile, Alabama</div>
+        <h1>Unlock your inner champion</h1>
+        <p class="lead">Karate for kids, teens and adults. Build confidence, focus, fitness and real self-defense skills in a small, family-friendly school.</p>
+        <div class="cta">
+          <a class="btn red" href="https://cp.mystudio.io/t/?=Endurance%2F6623%2F16090%2F%2F1691500184">Start your trial</a>
+          <a class="btn ghost" href="tel:+12512891257">Call 251-289-1257</a>
+        </div>
+        <div class="facts"><span>WTSDA affiliated</span><span>Ages 4 to adult</span><span>Small classes</span></div>
+      </div>
+      <div class="seal"><img src="logo-round.png" width="702" height="702" alt="Endurance Karate Center logo: an embroidered gold tree of life inside a red ring, with Tang Soo Do in Korean characters above and the school name curved below"></div>
+    </div>
+  </section>
+
+  <section class="band" id="programs">
+    <div class="wrap">
+      <h2>Programs for every age</h2>
+      <p>Every class follows the World Tang Soo Do Association curriculum, so students always know what they are working toward next.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="age">Ages 4–7</span>
+          <h3>Little Dragons</h3>
+          <p>A fun, high-energy half hour that builds coordination, listening, manners and self-control while teaching karate basics.</p>
+          <ul><li>Warm-up, skill time and games</li><li>Short class built for young attention spans</li><li>Earn belts and stripes</li></ul>
+          <a class="more" href="#schedule">See class times →</a>
+        </article>
+        <article class="card">
+          <span class="age">Ages 8 and up</span>
+          <h3>Karate: beginner &amp; advanced</h3>
+          <p>Traditional Tang Soo Do for youth, teens and adults: kicks, strikes, blocks, forms (hyung), one-steps and self-defense (ho sin sul).</p>
+          <ul><li>Beginner and advanced tracks</li><li>Belt testing every three months</li><li>Respect, integrity and confidence</li></ul>
+          <a class="more" href="#schedule">See class times →</a>
+        </article>
+        <article class="card kb">
+          <span class="age">Adults &amp; teens</span>
+          <h3>Cardio Kickboxing</h3>
+          <p>A coached, 30-minute fitness class on the heavy bags and mitts. Punches, kicks, elbows, knees and clinch work. No experience needed.</p>
+          <ul><li>Burn calories, learn real technique</li><li>Heavy bags, mitts, rope and med balls</li><li>Great for parents after kids' class</li></ul>
+          <a class="more" href="#schedule">See class times →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sched" id="schedule">
+    <div class="wrap">
+      <div>
+        <h2>Class schedule</h2>
+        <p>Classes are small, so every student gets real attention from a black belt instructor.</p>
+        <p>New students: come 10 minutes early for your first class. Wear comfortable workout clothes; we train barefoot.</p>
+        <a class="btn red" href="https://cp.mystudio.io/t/?=Endurance%2F6623%2F16090%2F%2F1691500184">Book a trial class</a>
+      </div>
+      <div>
+        <span class="days">Monday &amp; Wednesday</span>
+        <ul class="slots">
+          <li><time>4:30–5:00</time><div><b>Little Dragons</b><small>Ages 4–7</small></div></li>
+          <li><time>5:00–6:00</time><div><b>Beginner karate</b><small>Ages 8 and up</small></div></li>
+          <li><time>6:00–7:00</time><div><b>Advanced karate</b><small>Ages 8 and up, by rank</small></div></li>
+          <li><time>7:00–7:30</time><div><b>Cardio Kickboxing</b><small>Adults and teens</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band about" id="about">
+    <div class="wrap">
+      <div>
+        <h2>About our school</h2>
+        <p>Endurance Karate Center has been teaching traditional Korean martial arts in Mobile since 2018. We are a member school of the World Tang Soo Do Association (WTSDA), one of the largest traditional martial arts organizations in the world.</p>
+        <p>Our school is small on purpose. Kids, teens, adults and whole families train side by side, and every student is known by name. Students learn to kick and punch, but they also learn to show respect, keep trying when things are hard, and carry themselves with confidence.</p>
+        <p><i>“Today I will do what others won't, so tomorrow I can accomplish what others can't.”</i></p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><b>Mind</b><span>Focus, discipline and self-control.</span></div>
+        <div class="pillar"><b>Body</b><span>Strength, flexibility, coordination and fitness.</span></div>
+        <div class="pillar"><b>Spirit</b><span>Respect, integrity, humility and perseverance.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band team" id="instructors">
+    <div class="wrap">
+      <h2>Your instructor</h2>
+      <div class="people">
+        <div class="person"><div class="avatar">CS</div><b>Master Chris Smith</b><span>Founder &amp; head instructor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band trial">
+    <div class="wrap">
+      <h2>Your first class is the hardest step</h2>
+      <p>Try our Intro to Karate special and see if Endurance Karate is the right fit for your family.</p>
+      <div class="cta">
+        <a class="btn red" href="https://cp.mystudio.io/t/?=Endurance%2F6623%2F16090%2F%2F1691500184">Start your trial</a>
+        <a class="btn ghost" href="tel:+12512891257">Call 251-289-1257</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band visit" id="visit">
+    <div class="wrap">
+      <div class="info">
+        <h2>Visit us</h2>
+        <dl>
+          <dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=1261+Elmira+Street+Mobile+AL+36604">1261 Elmira Street<br>Mobile, AL 36604</a></dd>
+          <dt>Entrance</dt><dd>Front of the building</dd>
+          <dt>Phone</dt><dd><a href="tel:+12512891257">251-289-1257</a></dd>
+          <dt>Email</dt><dd><a href="mailto:EnduranceKarate@gmail.com">EnduranceKarate@gmail.com</a></dd>
+        </dl>
+      </div>
+      <div class="faq">
+        <h2>Questions</h2>
+        <details><summary>What should my child wear to the first class?</summary><p>Comfortable workout clothes, like a T-shirt and athletic shorts or pants. We train barefoot. Uniforms are available once you join.</p></details>
+        <details><summary>Is my child too young?</summary><p>Our Little Dragons class is built for ages 4 to 7. It's short, active and full of games, so young kids stay engaged.</p></details>
+        <details><summary>Can adults start with no experience?</summary><p>Yes. Many of our adult students started as complete beginners. Cardio Kickboxing is a great place to start if fitness is your main goal.</p></details>
+        <details><summary>How do memberships work?</summary><p>We offer single, two-person, family and kickboxing memberships through the MyStudio app, billed automatically. Ask us about the family rate.</p></details>
+        <details><summary>How often are belt tests?</summary><p>Belt tests are held every three months, on the second Saturday of February, May, August and November.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Endurance Karate Center · Mobile, Alabama · A WTSDA member school</span>
+    <div class="soc">
+      <a href="https://www.facebook.com/endurancekaratecenter">Facebook</a>
+      <a href="https://www.instagram.com/endurancekarate">Instagram</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
